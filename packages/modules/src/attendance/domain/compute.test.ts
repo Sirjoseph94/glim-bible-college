@@ -231,6 +231,20 @@ describe("Appendix C.1 attendance vectors", () => {
       }),
     ]);
   });
+
+  it("stores millisecond-precision interval durations as whole seconds", () => {
+    const start = T("10:02");
+    const out = run([{ start, end: new Date(start.getTime() + 222_085) }], {
+      A: {
+        online: [{ start, end: new Date(start.getTime() + 102_085) }],
+      },
+    });
+
+    expect(out.results[0]).toMatchObject({
+      effectiveSeconds: 222,
+      attendedSeconds: 102,
+    });
+  });
 });
 
 describe("v1: online roll-call marks (spec)", () => {

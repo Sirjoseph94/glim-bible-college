@@ -62,7 +62,8 @@ export interface AttendanceOutcome {
 
 type Span = [number, number];
 
-const seconds = (spans: Span[]) => spans.reduce((sum, [a, b]) => sum + (b - a), 0) / 1000;
+const seconds = (spans: Span[]) =>
+  Math.floor(spans.reduce((sum, [a, b]) => sum + (b - a), 0) / 1000);
 
 /** Sorted, non-overlapping union of spans. */
 function union(spans: Span[]): Span[] {
