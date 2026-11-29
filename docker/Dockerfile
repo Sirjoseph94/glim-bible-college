@@ -17,6 +17,7 @@ RUN pnpm --filter @glim/web build && node apps/api/scripts/copy-static.mjs
 # ---- runtime: production dependencies only, plus the built SPA ----
 FROM base AS runtime
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
  && install -d /usr/share/postgresql-common/pgdg \
  && curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc \
